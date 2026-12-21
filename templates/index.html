@@ -10,185 +10,130 @@
         html { scroll-behavior: smooth; }
         body {
             margin: 0;
-            background: #F4F4F2;
-            color: #1F1F1F;
+            background: #FAF8F5;
+            color: #5C5355;
             font-family: system-ui, "Microsoft JhengHei", sans-serif;
-            line-height: 1.65;
+            line-height: 1.7;
             -webkit-font-smoothing: antialiased;
         }
+        ::selection { background: #ead5cf; color: #3F3437; }
+        :focus-visible { outline: 3px solid #C48678; outline-offset: 2px; }
+
         header {
-            background: #FFFFFF;
-            border-bottom: 2px solid #1F1F1F;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(250, 248, 245, 0.96);
+            border-bottom: 1px solid #E5DDDA;
+            backdrop-filter: blur(6px);
         }
         .header-inner {
-            max-width: 960px;
+            max-width: 1040px;
             margin: auto;
             padding: 16px 24px;
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 16px;
         }
         .brand {
-            color: #1F1F1F;
-            font-size: 13px;
+            color: #263B50;
+            font-size: 12px;
             font-weight: 800;
-            letter-spacing: .16em;
+            letter-spacing: .18em;
             text-decoration: none;
         }
-        .header-caption {
-            margin: 0;
-            font-size: 12px;
-            color: #555555;
-            letter-spacing: .08em;
-        }
-        .container {
-            max-width: 960px;
-            margin: auto;
-            padding: 32px 24px 72px;
-        }
+        .header-caption { margin: 0; font-size: 12px; color: #849294; }
+
+        .container { max-width: 1040px; margin: auto; padding: 28px 24px 80px; }
         .hero {
             background: #FFFFFF;
-            border: 1.5px solid #1F1F1F;
-            border-radius: 10px;
-            padding: 32px 36px;
+            border: 1px solid #E5DDDA;
+            border-radius: 20px;
+            padding: 36px 40px;
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
-            gap: 24px;
-            margin-bottom: 24px;
+            gap: 32px;
+            margin-bottom: 20px;
         }
-        .hero-kicker {
-            margin: 0 0 8px;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: .2em;
-            color: #555555;
-        }
-        .hero h1 {
-            margin: 0 0 10px;
-            font-size: clamp(28px, 4.5vw, 42px);
-            line-height: 1.2;
-            font-weight: 800;
-            color: #111111;
-        }
-        .hero-description {
-            margin: 0;
-            font-size: 15px;
-            color: #444444;
-            max-width: 560px;
-        }
-        .hero-badge {
-            border: 1.5px solid #1F1F1F;
-            border-radius: 8px;
-            padding: 10px 16px;
-            text-align: center;
-            white-space: nowrap;
-        }
-        .hero-badge strong {
-            display: block;
-            font-size: 20px;
-            color: #111111;
-        }
-        .hero-badge span {
-            font-size: 11px;
-            color: #555555;
-        }
-        .restore-card {
-            background: #FFFFFF;
-            border: 1px solid #C8C8C4;
-            border-radius: 10px;
-            padding: 20px 24px;
-            margin-bottom: 24px;
-        }
-        .restore-card h2 {
-            margin: 0 0 4px;
-            font-size: 15px;
-            color: #111111;
-        }
-        .restore-card p {
-            margin: 0 0 12px;
-            font-size: 13px;
-            color: #555555;
-        }
-        .restore-row {
+        .hero-kicker { color: #6F3040; font-size: 12px; font-weight: 700; letter-spacing: .2em; margin: 0 0 8px; }
+        .hero h1 { margin: 0 0 12px; color: #3F3437; font-size: clamp(34px, 5vw, 52px); line-height: 1.15; }
+        .hero-description { margin: 0; max-width: 600px; font-size: 15px; color: #6C6264; }
+        .hero-aside { border-left: 2px solid #C48678; padding-left: 18px; white-space: nowrap; }
+        .hero-aside strong { display: block; color: #6F3040; font-size: 26px; font-weight: 500; }
+        .hero-aside span { font-size: 12px; color: #849294; }
+
+        /* 區塊導覽列 */
+        .step-nav {
+            position: sticky;
+            top: 58px;
+            z-index: 15;
             display: flex;
             flex-wrap: wrap;
-            gap: 12px;
-            align-items: center;
+            gap: 8px;
+            padding: 12px 16px;
+            margin-bottom: 24px;
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid #E5DDDA;
+            border-radius: 999px;
+            backdrop-filter: blur(6px);
         }
-        .restore-row input[type="file"] {
-            flex: 1;
-            min-width: 220px;
+        .step-link {
+            padding: 7px 16px;
+            border-radius: 999px;
             font-size: 13px;
-            padding: 8px 12px;
-            border: 1px solid #B0B0AA;
-            border-radius: 6px;
-            background: #FAFAFA;
+            font-weight: 600;
+            color: #6C6264;
+            text-decoration: none;
+            transition: background .15s, color .15s;
         }
-        .btn-secondary {
-            padding: 10px 20px;
-            font: inherit;
-            font-size: 13px;
-            font-weight: 700;
-            color: #1F1F1F;
-            background: #FFFFFF;
-            border: 1.5px solid #1F1F1F;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-        .btn-secondary:hover {
-            background: #1F1F1F;
+        .step-link:hover, .step-link.active {
+            background: #5E2735;
             color: #FFFFFF;
         }
-        .section-card {
+
+        /* 區塊卡片 */
+        .block-card {
             background: #FFFFFF;
-            border: 1px solid #D0D0CB;
-            border-radius: 10px;
-            padding: 28px 32px;
-            margin-bottom: 20px;
+            border: 1px solid #E5DDDA;
+            border-radius: 20px;
+            padding: 32px 36px;
+            margin-bottom: 24px;
+            scroll-margin-top: 124px;
         }
-        .section-head {
+        .block-head {
             display: flex;
-            align-items: baseline;
-            gap: 14px;
-            padding-bottom: 14px;
-            margin-bottom: 20px;
-            border-bottom: 2px solid #1F1F1F;
+            align-items: flex-start;
+            gap: 18px;
+            padding-bottom: 18px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid #EAE3E0;
         }
-        .section-num {
-            font-size: 26px;
-            font-weight: 800;
-            color: #111111;
-            line-height: 1;
-        }
-        .section-head h2 {
-            margin: 0;
-            font-size: 21px;
-            color: #111111;
-        }
-        .section-head p {
-            margin: 4px 0 0;
-            font-size: 13px;
-            color: #555555;
-        }
-        fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
-        .question {
-            padding: 18px 0;
-            border-top: 1px solid #E2E2DD;
-        }
-        .question:first-of-type { border-top: 0; padding-top: 4px; }
-        .question-title {
-            display: block;
-            margin: 0 0 8px;
-            color: #111111;
-            font-size: 15px;
+        .block-num {
+            flex: none;
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            font-size: 18px;
             font-weight: 700;
+            background: #F5E9E5;
+            color: #6F3040;
         }
-        .hint {
-            margin: 6px 0 0;
-            font-size: 12px;
-            color: #666666;
-        }
+        .block-behavior .block-num { background: #EBF1EC; color: #546E5B; }
+        .block-finance .block-num { background: #F3EDE0; color: #716040; }
+        .block-restore .block-num { background: #EAECEF; color: #263B50; }
+        .block-head h2 { margin: 0; font-size: 24px; color: #3F3437; }
+        .block-head p { margin: 4px 0 0; font-size: 13px; color: #849294; }
+
+        fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+        .question { padding: 22px 0; border-top: 1px solid #EFEAE7; }
+        .question:first-of-type { border-top: 0; padding-top: 6px; }
+        .question-title { display: block; margin: 0 0 10px; color: #3F3437; font-size: 15px; font-weight: 650; }
+        .hint { margin: 6px 0 0; font-size: 13px; color: #849294; }
+
         .options-grid,
         fieldset#purpose,
         fieldset#guarantee,
@@ -203,95 +148,97 @@
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 10px;
-            margin-top: 8px;
+            margin-top: 10px;
         }
         .option { display: block; cursor: pointer; }
-        .option input {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            overflow: hidden;
-            clip: rect(0,0,0,0);
-        }
+        .option input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
         .option span {
             display: flex;
-            min-height: 44px;
+            min-height: 48px;
             align-items: center;
             padding: 10px 14px;
-            color: #333333;
             font-size: 14px;
-            border: 1px solid #C5C5C0;
-            border-radius: 6px;
-            background: #FFFFFF;
-            transition: background .12s, border-color .12s;
+            color: #5C5355;
+            border: 1px solid #E5DDDA;
+            border-radius: 14px;
+            background: #FAF8F6;
+            transition: border-color .15s, background .15s;
         }
-        .option:hover span { border-color: #1F1F1F; }
-        .option input:checked + span {
-            color: #FFFFFF;
-            background: #1F1F1F;
-            border-color: #1F1F1F;
-            font-weight: 600;
-        }
-        .option input:focus-visible + span {
-            outline: 2px solid #1F1F1F;
-            outline-offset: 2px;
-        }
+        .option:hover span { border-color: #C48678; }
+        .option input:checked + span { color: #3F3437; border-color: #6F3040; background: #F5E9E5; font-weight: 600; }
+        .option:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
         .field {
             display: block;
             width: 100%;
-            margin-top: 6px;
-            padding: 10px 12px;
-            color: #111111;
+            margin-top: 8px;
+            padding: 12px 14px;
             font: inherit;
             font-size: 14px;
-            background: #FAFAFA;
-            border: 1px solid #B8B8B2;
-            border-radius: 6px;
+            color: #3F3437;
+            background: #FAF8F6;
+            border: 1px solid #E5DDDA;
+            border-radius: 14px;
         }
-        .field:focus {
-            background: #FFFFFF;
-            border-color: #1F1F1F;
-            outline: none;
-        }
-        textarea.field { min-height: 84px; resize: vertical; }
+        .field:focus { background: #FFFFFF; border-color: #C48678; outline: none; }
+        textarea.field { min-height: 92px; resize: vertical; }
+
         .followup {
             margin: 14px 0 0;
-            padding: 16px 18px;
-            background: #F4F4F2;
-            border-left: 3px solid #1F1F1F;
-            border-radius: 0 6px 6px 0;
+            padding: 18px 20px;
+            background: #F7EFEB;
+            border-left: 3px solid #C48678;
+            border-radius: 0 14px 14px 0;
         }
-        .mt-3 { margin-top: 12px; }
-        .block { display: block; }
+        .followup .option span { background: rgba(255,255,255,0.65); }
+        .followup .option input:checked + span { background: #EAD3CC; }
         [hidden] { display: none !important; }
+        .mt-4 { margin-top: 14px; }
+        .block { display: block; }
+
+        .restore-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+        .restore-row .field { flex: 1; min-width: 220px; margin-top: 0; }
+        .btn-restore {
+            padding: 12px 22px;
+            border: 0;
+            border-radius: 999px;
+            background: #3F3437;
+            color: #FFFFFF;
+            font: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
         .form-footer {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 20px;
+            gap: 24px;
             background: #FFFFFF;
-            border: 1.5px solid #1F1F1F;
-            border-radius: 10px;
-            padding: 20px 28px;
-            margin-top: 8px;
+            border: 1px solid #E5DDDA;
+            border-radius: 20px;
+            padding: 24px 32px;
         }
-        .form-footer p { margin: 0; font-size: 13px; color: #444444; }
-        .btn-primary {
-            padding: 12px 28px;
+        .form-footer p { margin: 0; max-width: 460px; font-size: 14px; color: #7C7375; }
+        .form-footer button {
+            min-height: 52px;
+            padding: 14px 28px;
+            border: 0;
+            border-radius: 999px;
+            background: #3F3437;
             color: #FFFFFF;
             font: inherit;
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 700;
-            background: #1F1F1F;
-            border: 1.5px solid #1F1F1F;
-            border-radius: 6px;
             cursor: pointer;
             white-space: nowrap;
         }
-        .btn-primary:hover { background: #3D3D3D; }
-        @media (max-width: 640px) {
+        .form-footer button:hover { background: #6F3040; }
+
+        @media (max-width: 720px) {
             .hero { flex-direction: column; align-items: flex-start; padding: 24px; }
-            .section-card { padding: 20px; }
+            .block-card { padding: 22px 20px; }
             .options-grid,
             fieldset#purpose,
             fieldset#guarantee,
@@ -303,8 +250,10 @@
             fieldset#has_upcoming,
             fieldset#upcoming_flexible,
             fieldset#has_holdings { grid-template-columns: 1fr; }
-            .form-footer { flex-direction: column; align-items: stretch; text-align: center; }
+            .option:last-child:nth-child(odd) { grid-column: auto; }
+            .form-footer { flex-direction: column; align-items: stretch; }
         }
+        @media print { .no-print { display: none !important; } }
     </style>
 </head>
 <body>
@@ -320,30 +269,44 @@
             <div>
                 <p class="hero-kicker">INVESTMENT ASSESSMENT</p>
                 <h1>投資評估問卷</h1>
-                <p class="hero-description">從風險偏好、行為反應與財務條件三個面向，整理你的個人配置與歷史回測報告。</p>
+                <p class="hero-description">用三個區塊整理你的風險偏好、投資習慣與財務準備，讓配置與回測更貼近現況。</p>
             </div>
-            <div class="hero-badge">
+            <div class="hero-aside">
                 <strong>01—03</strong>
-                <span>三大評估面向</span>
+                <span>分區填寫，建立完整輪廓</span>
             </div>
         </section>
 
-        <section class="restore-card">
-            <h2>重新開啟已保存的設定</h2>
-            <p>選擇先前下載的 JSON 設定檔，系統會驗證行情與版本後重新產生報告。</p>
+        <nav class="step-nav no-print" aria-label="問卷區塊導覽">
+            <a class="step-link" href="#sec-restore">還原設定</a>
+            <a class="step-link active" href="#sec-risk">01 風險評估</a>
+            <a class="step-link" href="#sec-behavior">02 行為與情緒</a>
+            <a class="step-link" href="#sec-finance">03 財務條件</a>
+        </nav>
+
+        <section class="block-card block-restore no-print" id="sec-restore">
+            <div class="block-head">
+                <span class="block-num">JSON</span>
+                <div>
+                    <h2>重新開啟已保存的設定</h2>
+                    <p>選擇先前下載的設定檔，系統會檢查行情與版本後重新計算。</p>
+                </div>
+            </div>
             <form action="/restore" method="POST" enctype="multipart/form-data" class="restore-row">
-                <input type="file" name="settings" id="settings" accept=".json,application/json" aria-label="本機設定檔" required>
-                <button type="submit" class="btn-secondary">重新產生報告</button>
+                <label class="hint" for="settings" style="position:absolute;left:-9999px;">本機設定檔（JSON）</label>
+                <input class="field" type="file" name="settings" id="settings" accept=".json,application/json" required>
+                <button type="submit" class="btn-restore">重新產生報告</button>
             </form>
         </section>
 
         <form action="/analyze" method="POST" id="questionnaire">
-            <section class="section-card">
-                <div class="section-head">
-                    <span class="section-num">01</span>
+            <!-- 區塊 01 -->
+            <section class="block-card block-risk" id="sec-risk">
+                <div class="block-head">
+                    <span class="block-num">01</span>
                     <div>
                         <h2>傳統風險評估</h2>
-                        <p>了解你的投資目標、期限與可承受的波動範圍。</p>
+                        <p>從投資目標、期限與風險意願，了解你的選擇。</p>
                     </div>
                 </div>
 
@@ -357,7 +320,7 @@
                         <label class="option"><input type="radio" name="purpose" value="other" required><span>其他</span></label>
                     </fieldset>
                     <div id="purpose-followup" class="followup" hidden>
-                        <label class="question-title" for="purpose_note">請說明你的投資目標</label>
+                        <label for="purpose_note">請說明你的投資目標</label>
                         <textarea class="field" name="purpose_note" id="purpose_note" maxlength="1000" required disabled></textarea>
                     </div>
                 </div>
@@ -365,7 +328,7 @@
                 <div class="question">
                     <label class="question-title" for="years">扣除近期要使用的資金後，剩下的投資資金預計可以持有幾年？</label>
                     <input class="field" type="number" name="years" id="years" min="0.01" max="100" step="any" required>
-                    <p class="hint">近期支出會在第 03 節財務條件中另外詢問。</p>
+                    <p class="hint">近期支出會在區塊 03 財務條件中另外詢問。</p>
                 </div>
 
                 <fieldset class="question">
@@ -387,7 +350,7 @@
                         <label class="option"><input type="radio" name="risk_2" value="3"><span>約 20,000 元（20%）或更多</span></label>
                     </div>
                     <div id="guarantee-followup" class="followup" hidden>
-                        <p class="question-title" id="label-guarantee">你是否要求本金保障，即使報酬較低也可以？</p>
+                        <p id="label-guarantee">你是否要求本金保障，即使報酬較低也可以？</p>
                         <fieldset id="guarantee" aria-labelledby="label-guarantee">
                             <label class="option"><input type="radio" name="guarantee" value="yes" required disabled><span>是，我要求本金保障</span></label>
                             <label class="option"><input type="radio" name="guarantee" value="no" required disabled><span>否，我可以接受本金可能減少</span></label>
@@ -397,7 +360,7 @@
 
                 <fieldset class="question">
                     <legend class="question-title">3．假設投入 10 萬元，每個方案獲利和虧損各有一半機率，你會選哪個？</legend>
-                    <p class="hint">以下為問卷假設情境，並非投資報酬預測。</p>
+                    <span class="hint block">以下是問卷假設情境，並非投資報酬預測。</span>
                     <div class="options-grid">
                         <label class="option"><input type="radio" name="risk_3" value="0" required><span>期末可能是 104,000 元或 98,000 元</span></label>
                         <label class="option"><input type="radio" name="risk_3" value="1"><span>期末可能是 110,000 元或 95,000 元</span></label>
@@ -417,12 +380,13 @@
                 </fieldset>
             </section>
 
-            <section class="section-card">
-                <div class="section-head">
-                    <span class="section-num">02</span>
+            <!-- 區塊 02 -->
+            <section class="block-card block-behavior" id="sec-behavior">
+                <div class="block-head">
+                    <span class="block-num">02</span>
                     <div>
                         <h2>行為與情緒評估</h2>
-                        <p>沒有標準答案，請以最接近真實反應的方式作答。</p>
+                        <p>沒有標準答案，請用最接近真實反應的方式回答。</p>
                     </div>
                 </div>
 
@@ -435,12 +399,12 @@
                         <label class="option"><input type="radio" name="loss_action" value="buy" required><span>增加投入</span></label>
                         <label class="option"><input type="radio" name="loss_action" value="unsure" required><span>不確定</span></label>
                     </fieldset>
-                    <label class="block mt-3" for="loss_text">請說明原因，及什麼情況會讓你改變決定。</label>
+                    <label class="mt-4 block" for="loss_text">請說明原因，及什麼情況會讓你改變決定。</label>
                     <textarea class="field" name="loss_text" id="loss_text" maxlength="1000" required></textarea>
                 </div>
 
                 <div id="contradiction-followup" class="followup" hidden>
-                    <label class="question-title" for="contradiction_note">你表示不能接受本金損失，但其他選項顯示你可能接受波動。請說明你的想法。</label>
+                    <label for="contradiction_note">你表示不能接受本金損失，但其他選項顯示你可能接受波動。請說明你的想法。</label>
                     <textarea class="field" name="contradiction_note" id="contradiction_note" maxlength="1000" required disabled></textarea>
                 </div>
 
@@ -452,7 +416,7 @@
                         <label class="option"><input type="radio" name="feeling" value="anxious" required><span>明顯焦慮</span></label>
                         <label class="option"><input type="radio" name="feeling" value="affected" required><span>已影響生活</span></label>
                     </fieldset>
-                    <label class="block mt-3" for="feeling_text">請說明這個感受如何影響你的投資。</label>
+                    <label class="mt-4 block" for="feeling_text">請說明這個感受如何影響你的投資。</label>
                     <textarea class="field" name="feeling_text" id="feeling_text" maxlength="1000" required></textarea>
                 </div>
 
@@ -464,36 +428,37 @@
                         <label class="option"><input type="radio" name="peer_action" value="switch" required><span>立即轉換策略</span></label>
                         <label class="option"><input type="radio" name="peer_action" value="unsure" required><span>不確定</span></label>
                     </fieldset>
-                    <label class="block mt-3" for="peer_text">請說明你的原因。</label>
+                    <label class="mt-4 block" for="peer_text">請說明你的原因。</label>
                     <textarea class="field" name="peer_text" id="peer_text" maxlength="1000" required></textarea>
                 </div>
             </section>
 
-            <section class="section-card">
-                <div class="section-head">
-                    <span class="section-num">03</span>
+            <!-- 區塊 03 -->
+            <section class="block-card block-finance" id="sec-finance">
+                <div class="block-head">
+                    <span class="block-num">03</span>
                     <div>
                         <h2>財務條件評估</h2>
-                        <p>金額皆以新台幣輸入。現金總額含預備金與擬投入現金，不含股票與房產。</p>
+                        <p>金額以新台幣輸入。現金總額包含預備金和打算投入的現金，不含股票與房產。</p>
                     </div>
                 </div>
 
                 <div class="question">
                     <label class="question-title" for="income">平均每月稅後收入</label>
                     <input class="field" type="number" name="income" id="income" min="0" max="1000000000000" step="any" required>
-                    <p class="question-title mt-3" id="label-income_stable">收入是否穩定？</p>
+                    <p class="mt-4 block" id="label-income_stable">收入是否穩定？</p>
                     <fieldset id="income_stable" aria-labelledby="label-income_stable">
                         <label class="option"><input type="radio" name="income_stable" value="yes" required><span>穩定</span></label>
                         <label class="option"><input type="radio" name="income_stable" value="no" required><span>不固定</span></label>
                     </fieldset>
                     <div id="income-followup" class="followup" hidden>
-                        <label class="question-title" for="lower_income">收入較低的月份，約有多少收入？</label>
+                        <label for="lower_income">收入較低的月份，約有多少收入？</label>
                         <input class="field" type="number" name="lower_income" id="lower_income" min="0" max="1000000000000" step="any" required disabled>
                     </div>
                 </div>
 
                 <div class="question">
-                    <label class="question-title" for="expenses">每月必要生活支出（不含負債還款）</label>
+                    <label class="question-title" for="expenses">每月必要生活支出（不包含下面填寫的負債還款）</label>
                     <input class="field" type="number" name="expenses" id="expenses" min="0" max="1000000000000" step="any" required>
                 </div>
 
@@ -504,11 +469,11 @@
                         <label class="option"><input type="radio" name="has_debt" value="no" required><span>沒有</span></label>
                     </fieldset>
                     <div id="debt-followup" class="followup" hidden>
-                        <label class="question-title" for="monthly_debt">每月還款多少元？</label>
+                        <label for="monthly_debt">每月還款多少元？</label>
                         <input class="field" type="number" name="monthly_debt" id="monthly_debt" min="0" max="1000000000000" step="any" required disabled>
-                        <label class="question-title mt-3" for="debt_rate">負債年利率（%）</label>
+                        <label class="mt-4 block" for="debt_rate">負債年利率（%）</label>
                         <input class="field" type="number" name="debt_rate" id="debt_rate" min="0" max="100" step="any" required disabled>
-                        <label class="question-title mt-3" for="debt_note">請說明負債種類與到期情況</label>
+                        <label class="mt-4 block" for="debt_note">請說明負債種類與到期情況</label>
                         <textarea class="field" name="debt_note" id="debt_note" maxlength="1000" required disabled></textarea>
                     </div>
                 </div>
@@ -516,7 +481,7 @@
                 <div class="question">
                     <label class="question-title" for="cash">目前可立即動用的現金總額</label>
                     <input class="field" type="number" name="cash" id="cash" min="0" max="1000000000000" step="any" required>
-                    <label class="question-title mt-3" for="planned_investment">本次希望新增投入多少現金？</label>
+                    <label class="mt-4 block" for="planned_investment">本次希望新增投入多少現金？</label>
                     <input class="field" type="number" name="planned_investment" id="planned_investment" min="0" max="1000000000000" step="any" required>
                 </div>
 
@@ -527,12 +492,12 @@
                         <label class="option"><input type="radio" name="has_upcoming" value="no" required><span>沒有</span></label>
                     </fieldset>
                     <div id="upcoming-followup" class="followup" hidden>
-                        <label class="question-title" for="upcoming">需從「現金總額」保留多少元？</label>
-                        <p class="hint">已由現金總額以外的資金準備好的部分，請勿重複填入。</p>
+                        <label for="upcoming">這筆支出中，需要從上面「現金總額」保留多少元？</label>
+                        <p class="hint">已由現金總額以外的資金準備好的部分，不要重複填入；多筆支出請合併一次。</p>
                         <input class="field" type="number" name="upcoming" id="upcoming" min="0" max="1000000000000" step="any" required disabled>
-                        <label class="question-title mt-3" for="upcoming_note">用途與預計時間</label>
+                        <label class="mt-4 block" for="upcoming_note">用途與預計時間</label>
                         <textarea class="field" name="upcoming_note" id="upcoming_note" maxlength="1000" required disabled></textarea>
-                        <p class="question-title mt-3" id="label-upcoming_flexible">支出日期可以延後嗎？</p>
+                        <p class="mt-4 block" id="label-upcoming_flexible">支出日期可以延後嗎？</p>
                         <fieldset id="upcoming_flexible" aria-labelledby="label-upcoming_flexible">
                             <label class="option"><input type="radio" name="upcoming_flexible" value="yes" required disabled><span>可以</span></label>
                             <label class="option"><input type="radio" name="upcoming_flexible" value="no" required disabled><span>不能</span></label>
@@ -549,7 +514,7 @@
                     <div id="holdings-followup" class="followup" hidden>
                         <p class="hint">請填寫目前持有的 ETF 市值；沒有持有的項目可填 0。</p>
                         {% for ticker in tickers %}
-                        <label class="question-title mt-3" for="holding_{{ ticker }}">{{ ticker }} 目前市值</label>
+                        <label class="mt-4 block" for="holding_{{ ticker }}">{{ ticker }} 目前市值</label>
                         <input class="field" type="number" name="holding_{{ ticker }}" id="holding_{{ ticker }}" min="0" max="1000000000000" step="any" value="0" required disabled>
                         {% endfor %}
                     </div>
@@ -564,8 +529,8 @@
             </section>
 
             <footer class="form-footer">
-                <p>完成後，系統將依據你的回答產生風險評估、配置比較與歷史回測報告。</p>
-                <button type="submit" class="btn-primary">開始分析 →</button>
+                <p>完成三個區塊後，系統會依據你的回答整理風險評估與財務準備度。</p>
+                <button type="submit">開始分析 →</button>
             </footer>
         </form>
     </main>
@@ -604,6 +569,18 @@
         }
         document.getElementById("questionnaire").addEventListener("change", updateQuestions);
         updateQuestions();
+
+        // 捲動時同步導覽列 active 狀態
+        const stepLinks = Array.from(document.querySelectorAll(".step-link"));
+        const sections = stepLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+        window.addEventListener("scroll", function () {
+            const offset = window.scrollY + 180;
+            let currentId = sections[0] ? sections[0].id : "";
+            for (const sec of sections) {
+                if (sec.offsetTop <= offset) currentId = sec.id;
+            }
+            stepLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + currentId));
+        }, { passive: true });
     </script>
 </body>
 </html>
